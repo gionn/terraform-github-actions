@@ -1,0 +1,31 @@
+name: terraform-new-workspace
+description: Creates a new Terraform workspace. If the workspace already exists, succeeds without doing anything.
+author: Daniel Flook
+
+inputs:
+  path:
+    description: The path to the Terraform root module directory.
+    required: false
+    default: "."
+  workspace:
+    description: The name of the Terraform workspace to create.
+    required: true
+  backend_config:
+    description: List of Terraform backend config values, one per line.
+    required: false
+    default: ""
+  backend_config_file:
+    description: |
+      List of Terraform backend config files to use, one per line.
+      Paths should be relative to the GitHub Actions workspace
+    required: false
+    default: ""
+
+runs:
+  using: docker
+  image: docker://ghcr.io/gionn/terraform-github-actions@sha256:8a0e7bb7a59507813bc9716756bd5dc5c804b3e7f090c09831da4e037953a265
+  entrypoint: /entrypoints/new-workspace.sh
+
+branding:
+  icon: globe
+  color: purple
